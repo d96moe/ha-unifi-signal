@@ -196,6 +196,9 @@
             },
             "wlan_clients": {
                 "name": "Clients"
+            },
+            "client_signal_strength": {
+                "name": "Signal strength"
             }
         },
         "switch": {
@@ -268,7 +271,8 @@
                             "ignore_local_mac": "Ignore Wi-Fi clients with private (e.g. randomized) MAC addresses",
                             "ignore_wired_bug": "Disable UniFi Network wired bug logic",
                             "ssid_filter": "Select SSIDs to track wireless clients on",
-                            "track_wired_clients": "Include wired network clients"
+                            "track_wired_clients": "Include wired network clients",
+                            "allow_signal_sensors": "Signal strength sensors for wireless clients"
                         },
                         "data_description": {
                             "allow_bandwidth_sensors": "Create bandwidth usage sensors for network clients.",
@@ -279,7 +283,8 @@
                             "ignore_local_mac": "Don't create entities for Wi-Fi clients whose MAC is locally administered (e.g. private/randomized Wi-Fi addresses). Wired clients are unaffected. Clients in \"Create entities from network clients\" are still included.",
                             "ignore_wired_bug": "Disable workaround for a UniFi Network bug that sometimes reports wired clients as wireless.",
                             "ssid_filter": "Only track wireless clients connected to selected SSIDs.",
-                            "track_wired_clients": "Include wired clients in device tracking."
+                            "track_wired_clients": "Include wired clients in device tracking.",
+                            "allow_signal_sensors": "Create signal strength (dBm) sensors for wireless clients."
                         },
                         "name": "More options"
                     }

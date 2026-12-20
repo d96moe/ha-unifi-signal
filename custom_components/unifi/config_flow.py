@@ -42,6 +42,7 @@ from homeassistant.helpers.typing import DiscoveryInfoType
 from . import UnifiConfigEntry
 from .const import (
     CONF_ALLOW_BANDWIDTH_SENSORS,
+    CONF_ALLOW_SIGNAL_SENSORS,
     CONF_ALLOW_UPTIME_SENSORS,
     CONF_BLOCK_CLIENT,
     CONF_CLIENT_SOURCE,
@@ -468,6 +469,10 @@ class UnifiOptionsFlowHandler(OptionsFlow):
                                 probatio.Optional(
                                     CONF_ALLOW_UPTIME_SENSORS,
                                     default=self.hub.config.option_allow_uptime_sensors,
+                                ): bool,
+                                probatio.Optional(
+                                    CONF_ALLOW_SIGNAL_SENSORS,
+                                    default=self.hub.config.option_allow_signal_sensors,
                                 ): bool,
                             }
                         ),

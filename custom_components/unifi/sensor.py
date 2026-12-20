@@ -40,6 +40,7 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.const import (
     PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     EntityCategory,
     Platform,
     UnitOfDataRate,
@@ -128,6 +129,23 @@ def async_uptime_sensor_allowed_fn(hub: UnifiHub, obj_id: str) -> bool:
     ):
         return False
     return hub.config.option_allow_uptime_sensors
+
+
+@callback
+def async_signal_sensor_allowed_fn(hub: UnifiHub, obj_id: str) -> bool:
+    """Check if wireless client is allowed for signal sensor."""
+    client = hub.api.clients[obj_id]
+    if not hub.entity_loader.wireless_clients.is_wireless(client):
+        return False
+    if obj_id in hub.config.option_supported_clients:
+        return True
+    return hub.config.option_allow_signal_sensors
+
+
+@callback
+def async_client_signal_value_fn(hub: UnifiHub, client: Client) -> int | None:
+    """Return client signal strength in dBm."""
+    return client.raw.get("signal")
 
 
 @callback
@@ -651,6 +669,22 @@ ENTITY_DESCRIPTIONS: tuple[UnifiSensorEntityDescription, ...] = (
         unique_id_fn=lambda hub, obj_id: f"uptime-{obj_id}",
         value_fn=async_client_uptime_value_fn,
         value_changed_fn=async_uptime_value_changed_fn,
+    ),
+    UnifiSensorEntityDescription[Clients, Client](
+        key="Client signal strength",
+        translation_key="client_signal_strength",
+        device_class=SensorDeviceClass.SIGNAL_STRENGTH,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        state_class=SensorStateClass.MEASUREMENT,
+        native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+        allowed_fn=async_signal_sensor_allowed_fn,
+        api_handler_fn=lambda api: api.clients,
+        device_info_fn=async_client_device_info_fn,
+        is_connected_fn=async_client_is_connected_fn,
+        object_fn=lambda api, obj_id: api.clients[obj_id],
+        supported_fn=lambda hub, _: hub.config.option_allow_signal_sensors,
+        unique_id_fn=lambda hub, obj_id: f"signal-{obj_id}",
+        value_fn=async_client_signal_value_fn,
     ),
     UnifiSensorEntityDescription[Wlans, Wlan](
         key="WLAN clients",

@@ -15,6 +15,7 @@ from homeassistant.const import (
 
 from ..const import (
     CONF_ALLOW_BANDWIDTH_SENSORS,
+    CONF_ALLOW_SIGNAL_SENSORS,
     CONF_ALLOW_UPTIME_SENSORS,
     CONF_BLOCK_CLIENT,
     CONF_CLIENT_SOURCE,
@@ -28,6 +29,7 @@ from ..const import (
     CONF_TRACK_DEVICES,
     CONF_TRACK_WIRED_CLIENTS,
     DEFAULT_ALLOW_BANDWIDTH_SENSORS,
+    DEFAULT_ALLOW_SIGNAL_SENSORS,
     DEFAULT_ALLOW_UPTIME_SENSORS,
     DEFAULT_DETECTION_TIME,
     DEFAULT_DPI_RESTRICTIONS,
@@ -88,6 +90,8 @@ class UnifiConfig:
     """Config entry option to allow bandwidth sensors."""
     option_allow_uptime_sensors: bool
     """Config entry option to allow uptime sensors."""
+    option_allow_signal_sensors: bool
+    """Config entry option to allow signal strength sensors."""
 
     @classmethod
     def from_config_entry(cls, config_entry: UnifiConfigEntry) -> Self:
@@ -127,5 +131,8 @@ class UnifiConfig:
             ),
             option_allow_uptime_sensors=options.get(
                 CONF_ALLOW_UPTIME_SENSORS, DEFAULT_ALLOW_UPTIME_SENSORS
+            ),
+            option_allow_signal_sensors=options.get(
+                CONF_ALLOW_SIGNAL_SENSORS, DEFAULT_ALLOW_SIGNAL_SENSORS
             ),
         )

@@ -56,6 +56,7 @@ CLIENT_CONNECTED_ATTRIBUTES = [
     "qos_policy_applied",
     "radio",
     "radio_proto",
+    "signal",
     "vlan",
 ]
 
