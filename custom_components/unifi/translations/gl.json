@@ -1,0 +1,306 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O sitio de UniFi Network xa est\u00e1 configurado",
+            "cannot_connect": "Non se puido conectar",
+            "configuration_updated": "Configuraci\u00f3n actualizada",
+            "unknown_site_id": "Xa non se atopa o sitio de UniFi Network configurado anteriormente"
+        },
+        "error": {
+            "faulty_credentials": "Autenticaci\u00f3n non v\u00e1lida",
+            "mfa_required": "Esta conta require autenticaci\u00f3n multifactor, que non \u00e9 compatible. Usa unha conta local sen autenticaci\u00f3n multifactor.",
+            "service_unavailable": "Non se puido conectar",
+            "unknown_client_mac": "Non hai ning\u00fan cliente dispo\u00f1ible con ese enderezo MAC"
+        },
+        "flow_title": "{name} ({host})",
+        "step": {
+            "reconfigure": {
+                "data": {
+                    "host": "Host",
+                    "password": "Contrasinal",
+                    "port": "Porto",
+                    "site": "ID do sitio",
+                    "username": "Nome de usuario",
+                    "verify_ssl": "Verificar o certificado SSL"
+                },
+                "data_description": {
+                    "host": "Nome de host ou enderezo IP da t\u00faa UniFi Network.",
+                    "password": "Contrasinal do usuario local de UniFi Network.",
+                    "port": "Porto no que se executa a t\u00faa UniFi Network.",
+                    "username": "Nome do usuario local de UniFi Network.",
+                    "verify_ssl": "Indica se se verifica o certificado SSL de UniFi Network."
+                },
+                "title": "Configurar UniFi Network"
+            },
+            "site": {
+                "data": {
+                    "site": "ID do sitio"
+                },
+                "data_description": {
+                    "site": "ID do sitio de UniFi Network que xestionar."
+                }
+            },
+            "user": {
+                "data": {
+                    "host": "Host",
+                    "password": "Contrasinal",
+                    "port": "Porto",
+                    "site": "ID do sitio",
+                    "username": "Nome de usuario",
+                    "verify_ssl": "Verificar o certificado SSL"
+                },
+                "data_description": {
+                    "host": "Nome de host ou enderezo IP da t\u00faa UniFi Network.",
+                    "password": "Contrasinal do usuario local de UniFi Network.",
+                    "port": "Porto no que se executa a t\u00faa UniFi Network.",
+                    "username": "Nome do usuario local de UniFi Network.",
+                    "verify_ssl": "Indica se se verifica o certificado SSL de UniFi Network."
+                },
+                "title": "Configurar UniFi Network"
+            }
+        }
+    },
+    "device": {
+        "outlet": {
+            "name": "Toma {index}"
+        }
+    },
+    "entity": {
+        "button": {
+            "port_power_cycle": {
+                "name": "Ciclo de alimentaci\u00f3n"
+            },
+            "wlan_regenerate_password": {
+                "name": "Xerar de novo o contrasinal"
+            }
+        },
+        "image": {
+            "wlan_qr_code": {
+                "name": "C\u00f3digo QR"
+            }
+        },
+        "light": {
+            "led_control": {
+                "name": "LED"
+            }
+        },
+        "select": {
+            "firewall_policy_schedule_mode": {
+                "name": "Programaci\u00f3n",
+                "state": {
+                    "always": "Sempre",
+                    "custom": "Personalizado",
+                    "every_day": "Cada d\u00eda",
+                    "every_week": "Cada semana",
+                    "one_time": "Unha vez"
+                }
+            }
+        },
+        "sensor": {
+            "client_bandwidth_rx": {
+                "name": "RX"
+            },
+            "client_bandwidth_tx": {
+                "name": "TX"
+            },
+            "device_clients": {
+                "name": "Clientes"
+            },
+            "device_cpu_utilization": {
+                "name": "Uso da CPU"
+            },
+            "device_memory_utilization": {
+                "name": "Uso da memoria"
+            },
+            "device_state": {
+                "name": "Estado",
+                "state": {
+                    "adopting": "Adoptando",
+                    "adoption_failed": "Produciuse un erro na adopci\u00f3n",
+                    "connected": "Conectado",
+                    "deleting": "Eliminando",
+                    "disconnected": "Desconectado",
+                    "firmware_mismatch": "Firmware non coincidente",
+                    "heartbeat_missed": "Latido perdido",
+                    "inform_error": "Erro de inform",
+                    "isolated": "Illada",
+                    "pending": "Pendente",
+                    "provisioning": "Aprovisionando",
+                    "upgrading": "Actualizando"
+                }
+            },
+            "device_sub_temperature": {
+                "name": "Temperatura de {name}"
+            },
+            "device_uplink_mac": {
+                "name": "MAC de enlace ascendente"
+            },
+            "firewall_policy_schedule_status": {
+                "name": "Estado da programaci\u00f3n",
+                "state": {
+                    "active": "Activo",
+                    "disabled": "Desactivado",
+                    "inactive": "Inactivo"
+                }
+            },
+            "outlet_power": {
+                "name": "Potencia da toma"
+            },
+            "port_bandwidth_rx": {
+                "name": "RX"
+            },
+            "port_bandwidth_tx": {
+                "name": "TX"
+            },
+            "port_link_speed": {
+                "name": "Velocidade da ligaz\u00f3n"
+            },
+            "port_poe_power": {
+                "name": "Potencia PoE"
+            },
+            "smartpower_ac_power_budget": {
+                "name": "Orzamento de potencia CA"
+            },
+            "smartpower_ac_power_consumption": {
+                "name": "Consumo de potencia CA"
+            },
+            "ups_battery_level": {
+                "name": "Nivel de bater\u00eda"
+            },
+            "ups_battery_runtime": {
+                "name": "Autonom\u00eda da bater\u00eda"
+            },
+            "ups_bypass_voltage": {
+                "name": "Tensi\u00f3n de derivaci\u00f3n"
+            },
+            "ups_input_voltage": {
+                "name": "Tensi\u00f3n de entrada"
+            },
+            "ups_output_current": {
+                "name": "Corrente de sa\u00edda"
+            },
+            "ups_output_power": {
+                "name": "Potencia de sa\u00edda"
+            },
+            "ups_output_power_factor": {
+                "name": "Factor de potencia de sa\u00edda"
+            },
+            "ups_output_voltage": {
+                "name": "Tensi\u00f3n de sa\u00edda"
+            },
+            "wan_latency": {
+                "name": "Latencia de {target} {wan}"
+            },
+            "wired_client_link_speed": {
+                "name": "Velocidade de ligaz\u00f3n"
+            },
+            "wlan_clients": {
+                "name": "Clientes"
+            }
+        },
+        "switch": {
+            "block_client": {
+                "name": "Bloqueado"
+            },
+            "poe_port_control": {
+                "name": "PoE"
+            },
+            "wlan_control": {
+                "name": "Activado"
+            }
+        },
+        "update": {
+            "ips_engine": {
+                "name": "Motor IPS"
+            }
+        }
+    },
+    "exceptions": {
+        "action_request_failed": {
+            "message": "Non se puido enviar a solicitude de acci\u00f3n a UniFi Network"
+        },
+        "reconnect_client_device_not_found": {
+            "message": "Non se pode volver conectar o cliente: non se atopou o dispositivo"
+        },
+        "reconnect_client_no_mac": {
+            "message": "Non se pode volver conectar o cliente: o dispositivo non ten enderezo MAC de rede"
+        },
+        "reconnect_client_request_failed": {
+            "message": "Non se puido enviar a solicitude de reconexi\u00f3n a UniFi Network"
+        },
+        "remove_clients_request_failed": {
+            "message": "Non se puideron eliminar os clientes de UniFi Network"
+        },
+        "schedule_mode_not_supported": {
+            "message": "Este modo de programaci\u00f3n s\u00f3 se pode definir en UniFi Network"
+        },
+        "site_not_found": {
+            "message": "O sitio de UniFi Network configurado xa non existe"
+        },
+        "unload_failed": {
+            "message": "Non se puido descargar UniFi Network"
+        }
+    },
+    "options": {
+        "abort": {
+            "integration_not_setup": "A integraci\u00f3n UniFi non est\u00e1 configurada"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "block_client": "Clientes con acceso \u00e1 rede controlado",
+                    "track_clients": "Facer seguimento dos clientes da rede",
+                    "track_devices": "Facer seguimento dos dispositivos da rede (dispositivos Ubiquiti)"
+                },
+                "data_description": {
+                    "block_client": "Selecciona os clientes cuxo acceso \u00e1 rede queres controlar mediante interruptores.",
+                    "track_clients": "Crea entidades de rastrexador de dispositivos para os clientes da rede.",
+                    "track_devices": "Crea entidades de rastrexador de dispositivos para os dispositivos de rede Ubiquiti."
+                },
+                "sections": {
+                    "more_options": {
+                        "data": {
+                            "allow_bandwidth_sensors": "Sensores de uso de largura de banda para clientes da rede",
+                            "allow_uptime_sensors": "Sensores de tempo de actividade para clientes da rede",
+                            "client_source": "Crear entidades a partir de clientes da rede",
+                            "detection_time": "Tempo en segundos desde a \u00faltima vez visto ata considerarse ausente",
+                            "dpi_restrictions": "Permitir o control dos grupos de restrici\u00f3n DPI",
+                            "ignore_local_mac": "Ignorar clientes wifi con enderezos MAC privados (p. ex. aleatorios)",
+                            "ignore_wired_bug": "Desactivar a l\u00f3xica do erro de cable de UniFi Network",
+                            "ssid_filter": "Selecciona os SSID nos que seguir clientes sen f\u00edos",
+                            "track_wired_clients": "Inclu\u00edr clientes da rede con cable"
+                        },
+                        "data_description": {
+                            "allow_bandwidth_sensors": "Crear sensores de uso de largura de banda para clientes da rede.",
+                            "allow_uptime_sensors": "Crear sensores de tempo de actividade para clientes da rede.",
+                            "client_source": "Selecciona de que clientes da rede crear entidades.",
+                            "detection_time": "N\u00famero de segundos desde a \u00faltima vez visto antes de considerar ausente un cliente.",
+                            "dpi_restrictions": "Activa interruptores para controlar os grupos de restrici\u00f3n DPI.",
+                            "ignore_local_mac": "Non crear entidades para clientes wifi cuxo MAC est\u00e1 administrado localmente (p. ex. enderezos wifi privados/aleatorios). Os clientes con cable non se ven afectados. Os clientes de \"Crear entidades a partir de clientes da rede\" seguen inclu\u00eddos.",
+                            "ignore_wired_bug": "Desactiva a soluci\u00f3n para un erro de UniFi Network que \u00e1s veces informa de clientes con cable como sen f\u00edos.",
+                            "ssid_filter": "Seguir s\u00f3 os clientes sen f\u00edos conectados aos SSID seleccionados.",
+                            "track_wired_clients": "Inclu\u00edr os clientes con cable no seguimento de dispositivos."
+                        },
+                        "name": "M\u00e1is opci\u00f3ns"
+                    }
+                }
+            }
+        }
+    },
+    "services": {
+        "reconnect_client": {
+            "description": "Intenta que un cliente sen f\u00edos volva conectarse a UniFi Network.",
+            "fields": {
+                "device_id": {
+                    "description": "O dispositivo que se obriga a volver conectarse \u00e1 rede sen f\u00edos.",
+                    "name": "Dispositivo"
+                }
+            },
+            "name": "Volver conectar o cliente sen f\u00edos"
+        },
+        "remove_clients": {
+            "description": "Limpa os clientes que s\u00f3 estiveron asociados ao controlador durante pouco tempo.",
+            "name": "Eliminar clientes de UniFi Network"
+        }
+    }
+}
