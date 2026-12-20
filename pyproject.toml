@@ -1,0 +1,8 @@
+# Test configuration only (this repo is a Home Assistant custom integration, not a package).
+# Mirrors the settings the pytest-homeassistant README asks for.
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+testpaths = ["tests"]

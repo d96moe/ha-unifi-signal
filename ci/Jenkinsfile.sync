@@ -1,0 +1,128 @@
+// =============================================================================
+// Jenkinsfile.sync: follow Home Assistant core's UniFi integration.
+//
+// Weekly. Branch `upstream` holds core's pristine integration (from the PyPI wheel of a
+// release, with its generated translations) and core's UniFi tests; `main` is upstream
+// plus this fork's signal-strength patch, tests, CI and Marketplace metadata.
+//
+// 1. Latest stable Home Assistant on PyPI newer than UPSTREAM_VERSION, and its
+//    pytest-homeassistant published: snapshot it onto `upstream` (ci/fetch_upstream.py).
+// 2. Merge `upstream` into `main`. Conflicts in core's generated/metadata files only
+//    (manifest.json, strings.json, translations/*.json) are resolved by taking core's file
+//    and re-applying ours with ci/add_signal_strings.py + ci/set_version.py. A conflict in
+//    any code or test file aborts and fails the job for manual resolution.
+// 3. If main moved past the latest v* tag: set the fork version (<core>.<n>), run the
+//    release gate (hassfest + ci/run_tests.sh, all green), then push both branches, tag
+//    and publish a GitHub release. Nothing is pushed when the gate is red.
+// Installing the update in HA is a manual step (Marketplace update button).
+// =============================================================================
+
+pipeline {
+    agent { label 'untrusted' }
+
+    triggers {
+        cron('H 5 * * 1')
+    }
+
+    options {
+        disableConcurrentBuilds()
+        timestamps()
+        timeout(time: 45, unit: 'MINUTES')
+    }
+
+    stages {
+        stage('Sync core → release') {
+            steps {
+                withCredentials([string(credentialsId: 'gh-ha-unifi-signal', variable: 'GH_TOKEN')]) {
+                    sh '''
+                        set -euo pipefail
+                        REPO=d96moe/ha-unifi-signal
+                        PUSH_URL="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+                        rm -rf repo
+                        git clone -q "https://github.com/${REPO}.git" repo
+                        cd repo
+                        git config user.email "jenkins@d96moe.local"
+                        git config user.name "Jenkins CI"
+                        git fetch -q origin upstream:upstream
+                        SCRATCH=$(mktemp -d)
+                        trap 'rm -rf "$SCRATCH"' EXIT
+                        cp ci/fetch_upstream.py "$SCRATCH/"
+
+                        pypi_has() { curl -fsS --retry 3 -o /dev/null "https://pypi.org/pypi/$1/$2/json"; }
+                        LATEST=$(curl -fsS --retry 3 https://pypi.org/pypi/homeassistant/json \
+                            | python3 -c 'import json,sys; print(json.load(sys.stdin)["info"]["version"])')
+                        CURRENT=$(git show upstream:UPSTREAM_VERSION | tr -d '[:space:]')
+                        echo "core latest stable: $LATEST, upstream branch: $CURRENT"
+
+                        NEWER=$(printf '%s\\n%s\\n' "$CURRENT" "$LATEST" | sort -V | tail -1)
+                        if [ "$NEWER" != "$CURRENT" ] && [ "$LATEST" != "$CURRENT" ]; then
+                            if ! pypi_has pytest-homeassistant "$LATEST"; then
+                                echo "pytest-homeassistant $LATEST not published yet, retry next week"
+                            else
+                                echo "=== snapshot core $LATEST onto upstream ==="
+                                git checkout -q upstream
+                                python3 "$SCRATCH/fetch_upstream.py" "$LATEST" .
+                                git add -A
+                                git commit -q -m "Home Assistant core $LATEST unifi (pristine)"
+                                git checkout -q main
+                                if ! git merge --no-edit upstream; then
+                                    CONFLICTS=$(git diff --name-only --diff-filter=U)
+                                    echo "conflicts:"; echo "$CONFLICTS"
+                                    if echo "$CONFLICTS" | grep -qvE '^custom_components/unifi/(manifest\\.json|strings\\.json|translations/[^/]+\\.json)$'; then
+                                        echo "=== conflict outside core's generated/metadata files: manual merge needed ==="
+                                        git merge --abort
+                                        exit 1
+                                    fi
+                                    echo "$CONFLICTS" | xargs git checkout --theirs --
+                                    # manifest "version" is re-added by set_version.py below
+                                    python3 ci/add_signal_strings.py .
+                                    echo "$CONFLICTS" | xargs git add --
+                                    git commit -q --no-edit
+                                fi
+                            fi
+                        fi
+                        git checkout -q main
+
+                        LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
+                        if [ -n "$LAST_TAG" ] && [ "$(git rev-list -n 1 "$LAST_TAG")" = "$(git rev-parse HEAD)" ]; then
+                            echo "main is still at $LAST_TAG: nothing to release"
+                            exit 0
+                        fi
+
+                        CORE=$(tr -d '[:space:]' < UPSTREAM_VERSION)
+                        N=1
+                        while git rev-parse -q --verify "refs/tags/v${CORE}.${N}" >/dev/null; do N=$((N + 1)); done
+                        VERSION="${CORE}.${N}"
+                        python3 ci/set_version.py "$VERSION" .
+                        python3 ci/add_signal_strings.py .
+                        git add -A
+                        git diff --cached --quiet || git commit -q -m "Release $VERSION"
+
+                        echo "=== release gate: hassfest + tests ==="
+                        docker run --rm -v "$PWD":/github/workspace ghcr.io/home-assistant/hassfest:latest
+                        bash ci/run_tests.sh
+                        echo "=== gate green ==="
+
+                        git push -q "$PUSH_URL" upstream main
+                        git tag "v$VERSION"
+                        git push -q "$PUSH_URL" "v$VERSION"
+                        curl -fsS -X POST -H "Authorization: token ${GH_TOKEN}" \
+                            -H "Content-Type: application/json" \
+                            -d "{\\"tag_name\\":\\"v$VERSION\\",\\"name\\":\\"v$VERSION\\",\\"body\\":\\"Home Assistant core $CORE UniFi integration + client signal strength sensors. Requires Home Assistant >= $CORE.\\"}" \
+                            "https://api.github.com/repos/${REPO}/releases" > /dev/null
+                        echo "=== released v$VERSION ==="
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'repo/test-results.xml'
+        }
+        failure {
+            echo 'Sync failed: merge conflict in code/tests, red release gate (nothing pushed), or the release step errored.'
+        }
+    }
+}
