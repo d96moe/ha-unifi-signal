@@ -23,7 +23,10 @@ docker run --rm -v "$ROOT":/src -w /src --user "$(id -u):$(id -g)" -e HOME=/tmp 
     python -m venv /tmp/venv
     . /tmp/venv/bin/activate
     pip install -q --upgrade pip
-    pip install -q "pytest-homeassistant==$VERSION"
+    # Pinned by core's constraints for that release: the harness does not pin HA's optional
+    # deps (habluetooth 10.0.0, 2026-12-20, broke every test setup unpinned).
+    pip install -q -c "https://raw.githubusercontent.com/home-assistant/core/$VERSION/homeassistant/package_constraints.txt" \
+        "pytest-homeassistant==$VERSION"
     # Requirements of the integration and of its dependencies (unifi_discovery).
     python - > /tmp/reqs.txt <<EOF
 import json, pathlib, homeassistant
@@ -36,7 +39,7 @@ for dep in fork.get("dependencies", []) + fork.get("after_dependencies", []):
         reqs += json.loads(manifest.read_text()).get("requirements", [])
 print("\n".join(reqs))
 EOF
-    if [ -s /tmp/reqs.txt ]; then pip install -q -r /tmp/reqs.txt; fi
+    if [ -s /tmp/reqs.txt ]; then pip install -q -c "https://raw.githubusercontent.com/home-assistant/core/$VERSION/homeassistant/package_constraints.txt" -r /tmp/reqs.txt; fi
     SITE=$(python -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent)")
     rm -rf "$SITE/components/unifi"
     cp -r custom_components/unifi "$SITE/components/unifi"
