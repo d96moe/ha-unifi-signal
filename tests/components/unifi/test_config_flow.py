@@ -864,6 +864,7 @@ async def test_option_flow(
         CONF_BLOCK_CLIENT: [CLIENTS[0]["mac"]],
         CONF_ALLOW_BANDWIDTH_SENSORS: True,
         CONF_ALLOW_UPTIME_SENSORS: True,
+        "allow_signal_sensors": False,  # fork: the signal sensor option, off by default
     }
 
 

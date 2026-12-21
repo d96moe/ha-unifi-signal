@@ -23,10 +23,12 @@ from homeassistant.const import (
     ATTR_DEVICE_CLASS,
     ATTR_UNIT_OF_MEASUREMENT,
     SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    STATE_HOME,
     EntityCategory,
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util import dt as dt_util
 
 from .conftest import WebsocketMessageMock
 
@@ -87,13 +89,14 @@ async def test_signal_sensor_updates_and_option_toggle(
     await hass.async_block_till_done()
     assert hass.states.get(SIGNAL_ENTITY).state == "-48"
 
-    options = dict(config_entry_options)
-    options[CONF_ALLOW_SIGNAL_SENSORS] = False
+    # A new dict each time: the entry keeps a read-only view of the dict it was given,
+    # so mutating that same dict would make the second update look like no change.
+    options = dict(config_entry_options) | {CONF_ALLOW_SIGNAL_SENSORS: False}
     hass.config_entries.async_update_entry(config_entry_setup, options=options)
     await hass.async_block_till_done()
     assert hass.states.get(SIGNAL_ENTITY) is None
 
-    options[CONF_ALLOW_SIGNAL_SENSORS] = True
+    options = dict(config_entry_options) | {CONF_ALLOW_SIGNAL_SENSORS: True}
     hass.config_entries.async_update_entry(config_entry_setup, options=options)
     await hass.async_block_till_done()
     assert hass.states.get(SIGNAL_ENTITY) is not None
@@ -106,11 +109,30 @@ async def test_signal_sensor_off_by_default(hass: HomeAssistant) -> None:
     assert hass.states.get(SIGNAL_ENTITY) is None
 
 
+TRACKED_CLIENT = {
+    "ap_mac": "00:00:00:00:02:01",
+    "essid": "ssid",
+    "hostname": "ws_client_1",
+    "ip": "10.0.0.1",
+    "is_wired": False,
+    "last_seen": 1562600145,
+    "mac": "00:00:00:00:00:01",
+    "signal": -61,
+}
+
+
 @pytest.mark.parametrize("config_entry_options", [{CONF_TRACK_DEVICES: False}])
-@pytest.mark.parametrize("client_payload", [[WIRELESS_CLIENT]])
+@pytest.mark.parametrize("client_payload", [[TRACKED_CLIENT]])
 @pytest.mark.usefixtures("config_entry_setup")
-async def test_tracker_exposes_signal_attribute(hass: HomeAssistant) -> None:
-    """The client device tracker carries the signal attribute."""
-    state = hass.states.get("device_tracker.wireless_client")
+async def test_tracker_exposes_signal_attribute(
+    hass: HomeAssistant, mock_websocket_message: WebsocketMessageMock
+) -> None:
+    """A connected client's device tracker carries the signal attribute."""
+    client = TRACKED_CLIENT | {"last_seen": dt_util.as_timestamp(dt_util.utcnow())}
+    mock_websocket_message(message=MessageKey.CLIENT, data=client)
+    await hass.async_block_till_done()
+
+    state = hass.states.get("device_tracker.ws_client_1")
     assert state is not None
+    assert state.state == STATE_HOME
     assert state.attributes.get("signal") == -61
