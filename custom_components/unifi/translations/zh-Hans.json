@@ -11,11 +11,6 @@
             "unknown_client_mac": "\u6b64 MAC \u5730\u5740\u4e0a\u6ca1\u6709\u53ef\u7528\u7684\u5ba2\u6237\u7aef"
         },
         "step": {
-            "site": {
-                "data": {
-                    "site": "\u7ad9\u70b9\u6807\u8bc6\u7b26"
-                }
-            },
             "user": {
                 "data": {
                     "host": "\u4e3b\u673a",

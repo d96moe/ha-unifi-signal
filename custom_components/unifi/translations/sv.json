@@ -33,9 +33,6 @@
                 "title": "Konfigurera UniFi Network"
             },
             "site": {
-                "data": {
-                    "site": "Plats-ID"
-                },
                 "data_description": {
                     "site": "Plats-ID f\u00f6r den UniFi Network-plats som ska hanteras."
                 }
@@ -120,7 +117,7 @@
                     "connected": "Ansluten",
                     "deleting": "Tar bort",
                     "disconnected": "Fr\u00e5nkopplad",
-                    "firmware_mismatch": "Firmware matchar inte",
+                    "firmware_mismatch": "Den fasta programvaran matchar inte",
                     "heartbeat_missed": "Missat hj\u00e4rtslag",
                     "inform_error": "Informeringsfel",
                     "isolated": "Isolerad",

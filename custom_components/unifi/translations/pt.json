@@ -32,9 +32,6 @@
                 "title": "Configurar a rede UniFi"
             },
             "site": {
-                "data": {
-                    "site": "ID do s\u00edtio"
-                },
                 "data_description": {
                     "site": "O ID do site da rede UniFi a ser gerido."
                 }

@@ -67,6 +67,9 @@
     },
     "entity": {
         "button": {
+            "port_power_cycle": {
+                "name": "G\u00fc\u00e7 d\u00f6ng\u00fcs\u00fc"
+            },
             "wlan_regenerate_password": {
                 "name": "Parolay\u0131 yeniden olu\u015ftur"
             }
@@ -133,11 +136,27 @@
                 "name": "Y\u00fckleme MAC"
             },
             "firewall_policy_schedule_status": {
+                "name": "Plan durumu",
                 "state": {
                     "active": "Etkin",
                     "disabled": "Devre d\u0131\u015f\u0131",
                     "inactive": "Etkin de\u011fil"
                 }
+            },
+            "outlet_power": {
+                "name": "\u00c7\u0131k\u0131\u015f g\u00fcc\u00fc"
+            },
+            "port_bandwidth_rx": {
+                "name": "RX"
+            },
+            "port_bandwidth_tx": {
+                "name": "TX"
+            },
+            "port_link_speed": {
+                "name": "Ba\u011flant\u0131 h\u0131z\u0131"
+            },
+            "port_poe_power": {
+                "name": "PoE g\u00fcc\u00fc"
             },
             "smartpower_ac_power_budget": {
                 "name": "AC g\u00fc\u00e7 b\u00fct\u00e7esi"
@@ -183,6 +202,9 @@
             "block_client": {
                 "name": "Engellendi"
             },
+            "poe_port_control": {
+                "name": "PoE"
+            },
             "wlan_control": {
                 "name": "Etkin"
             }
@@ -211,6 +233,12 @@
         },
         "schedule_mode_not_supported": {
             "message": "Bu zamanlama modu yaln\u0131zca UniFi Network\u2019te ayarlanabilir"
+        },
+        "site_not_found": {
+            "message": "Yap\u0131land\u0131r\u0131lm\u0131\u015f UniFi A\u011f sitesi art\u0131k mevcut de\u011fil"
+        },
+        "unload_failed": {
+            "message": "UniFi Network'\u00fc kald\u0131rma i\u015flemi ba\u015far\u0131s\u0131z oldu"
         }
     },
     "options": {

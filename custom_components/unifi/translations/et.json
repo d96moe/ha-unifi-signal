@@ -20,9 +20,6 @@
                 }
             },
             "site": {
-                "data": {
-                    "site": "Saidi ID"
-                },
                 "data_description": {
                     "site": "Hallatava UniFi v\u00f5rgu saidi ID."
                 }

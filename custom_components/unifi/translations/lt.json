@@ -33,9 +33,6 @@
                 "title": "Nustatykite \u201eUniFi\u201c tinkl\u0105"
             },
             "site": {
-                "data": {
-                    "site": "Svetain\u0117s ID"
-                },
                 "data_description": {
                     "site": "Tvarkomos UniFi Network svetain\u0117s ID."
                 }
