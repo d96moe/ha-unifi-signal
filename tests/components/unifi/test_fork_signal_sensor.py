@@ -123,7 +123,8 @@ TRACKED_CLIENT = {
 
 @pytest.mark.parametrize("config_entry_options", [{CONF_TRACK_DEVICES: False}])
 @pytest.mark.parametrize("client_payload", [[TRACKED_CLIENT]])
-@pytest.mark.usefixtures("config_entry_setup")
+# Client trackers are disabled by default in the entity registry.
+@pytest.mark.usefixtures("entity_registry_enabled_by_default", "config_entry_setup")
 async def test_tracker_exposes_signal_attribute(
     hass: HomeAssistant, mock_websocket_message: WebsocketMessageMock
 ) -> None:
