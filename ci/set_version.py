@@ -38,7 +38,7 @@ def main() -> None:
     # (">=") so it can follow HA's own updates of that package.
     text = re.sub(r'"documentation": "[^"]*"', f'"documentation": "{REPO_URL}"', text)
     if '"issue_tracker"' not in text:
-        text = re.sub(r'(\n  "integration_type": [^\n]*\n)', rf'\1  "issue_tracker": "{REPO_URL}/issues",\n', text, count=1)
+        text = re.sub(r'(\n  "iot_class": [^\n]*\n)', rf'\1  "issue_tracker": "{REPO_URL}/issues",\n', text, count=1)
     text = re.sub(r'"(aiounifi)==([^"]+)"', r'"\1>=\2"', text)
     lines = [ln for ln in text.rstrip("\n").split("\n") if not ln.lstrip().startswith('"version":')]
     if lines[-1].strip() != "}":
