@@ -7,7 +7,8 @@
 | `fetch_upstream.py <ver>` | Writes core's pristine `custom_components/unifi` (PyPI wheel, sha256-checked) and `tests/components/unifi` (git tag) + `UPSTREAM_VERSION`. Run on `upstream` only. |
 | `add_signal_strings.py` | Adds the fork's strings to `strings.json` and `translations/{en,sv}.json`. Idempotent; keeps each file's formatting. |
 | `set_version.py <ver>` | Sets `manifest.json` `version` (one-line text edit) and `hacs.json` `homeassistant` (= `UPSTREAM_VERSION`). |
-| `run_tests.sh` | Docker `python:3.14-slim`: installs `pytest-homeassistant==UPSTREAM_VERSION` with core's `package_constraints.txt` for that release (core's published test harness, pins the same `homeassistant`), the integration's requirements, copies `custom_components/unifi` over the bundled `homeassistant/components/unifi`, runs `tests/`. |
+| `run_tests.sh` | Runs `container_tests.sh` in Docker `python:3.14-slim`, then `check_junit.py`: no junit file, zero tests, failures or any skip = red. |
+| `container_tests.sh` | In the container: installs `pytest-homeassistant==UPSTREAM_VERSION` and the integration's requirements (`integration_requirements.py`), constrained by core's `package_constraints.txt` for that release; copies `custom_components/unifi` over the bundled `homeassistant/components/unifi`; runs `tests/`. |
 
 ## Why the tests run the fork as `homeassistant.components.unifi`
 
