@@ -25,11 +25,6 @@
                 },
                 "title": "Configura la rete UniFi"
             },
-            "site": {
-                "data": {
-                    "site": "ID del sito"
-                }
-            },
             "user": {
                 "data": {
                     "host": "Host",

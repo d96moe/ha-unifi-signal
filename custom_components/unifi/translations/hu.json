@@ -33,9 +33,6 @@
                 "title": "UniFi Network be\u00e1ll\u00edt\u00e1sa"
             },
             "site": {
-                "data": {
-                    "site": "Hely azonos\u00edt\u00f3"
-                },
                 "data_description": {
                     "site": "A kezelt UniFi Network telephely azonos\u00edt\u00f3ja."
                 }

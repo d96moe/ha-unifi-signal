@@ -33,9 +33,6 @@
                 "title": "Socraigh L\u00edonra UniFi"
             },
             "site": {
-                "data": {
-                    "site": "Aitheantas an tSu\u00edmh"
-                },
                 "data_description": {
                     "site": "Aitheantas su\u00edmh shu\u00edomh UniFi Network at\u00e1 le bainisti\u00fa."
                 }

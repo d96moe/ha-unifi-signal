@@ -33,9 +33,6 @@
                 "title": "Configurar UniFi Network"
             },
             "site": {
-                "data": {
-                    "site": "ID do sitio"
-                },
                 "data_description": {
                     "site": "ID do sitio de UniFi Network que xestionar."
                 }
