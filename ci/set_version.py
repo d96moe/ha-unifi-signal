@@ -12,8 +12,11 @@ is that release's integration and may use helpers older HA versions lack.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
+
+REPO_URL = "https://github.com/d96moe/ha-unifi-signal"
 
 
 def main() -> None:
@@ -30,6 +33,13 @@ def main() -> None:
     # it sorts last (hassfest: domain, name, then alphabetical).
     manifest_path = root / "custom_components" / "unifi" / "manifest.json"
     text = manifest_path.read_text(encoding="utf-8")
+    # hassfest rules for custom integrations: documentation must point at the custom
+    # integration's own docs, and a requirement HA itself depends on must be a minimum
+    # (">=") so it can follow HA's own updates of that package.
+    text = re.sub(r'"documentation": "[^"]*"', f'"documentation": "{REPO_URL}"', text)
+    if '"issue_tracker"' not in text:
+        text = re.sub(r'(\n  "integration_type": [^\n]*\n)', rf'\1  "issue_tracker": "{REPO_URL}/issues",\n', text, count=1)
+    text = re.sub(r'"(aiounifi)==([^"]+)"', r'"\1>=\2"', text)
     lines = [ln for ln in text.rstrip("\n").split("\n") if not ln.lstrip().startswith('"version":')]
     if lines[-1].strip() != "}":
         sys.exit("manifest.json: unexpected layout (last line is not '}')")

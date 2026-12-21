@@ -9,11 +9,12 @@
   "config_flow": true,
   "connectivity": ["network"],
   "dependencies": ["unifi_discovery"],
-  "documentation": "https://www.home-assistant.io/integrations/unifi",
+  "documentation": "https://github.com/d96moe/ha-unifi-signal",
   "integration_type": "hub",
+  "issue_tracker": "https://github.com/d96moe/ha-unifi-signal/issues",
   "iot_class": "local_push",
   "loggers": ["aiounifi"],
   "quality_scale": "silver",
-  "requirements": ["aiounifi==102"],
+  "requirements": ["aiounifi>=102"],
   "version": "2026.12.2.1"
 }
